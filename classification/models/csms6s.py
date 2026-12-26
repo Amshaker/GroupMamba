@@ -105,7 +105,7 @@ class CrossScan_2(torch.autograd.Function):
         # out: (b, k, d, l)
         B, C, H, W = ctx.shape
         L = H * W
-        y = ys[:, 0].view(B, -1, H, W).transpose(dim0=2, dim1=3).contiguous().view(B, -1, L)
+        y = ys[:, 0].view(B, -1, W, H).transpose(dim0=2, dim1=3).contiguous().view(B, -1, L)
         return y.view(B, -1, H, W)
 
 class CrossMerge_2(torch.autograd.Function):
@@ -182,7 +182,7 @@ class CrossScan_4(torch.autograd.Function):
         # out: (b, k, d, l)
         B, C, H, W = ctx.shape
         L = H * W
-        y = ys[:, 0].view(B, -1, H, W).transpose(dim0=2, dim1=3).contiguous().view(B, -1, L).flip(dims=[-1]).view(B, 1, -1, L)
+        y = ys[:, 0].view(B, -1, W, H).transpose(dim0=2, dim1=3).contiguous().view(B, -1, L).flip(dims=[-1]).view(B, 1, -1, L)
         return y.view(B, -1, H, W)
 
 class CrossMerge_4(torch.autograd.Function):
